@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kathleen Therese Pangan — Virtual Calling Card</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: #110f18;
+      background-image:
+        linear-gradient(rgba(192, 132, 252, 0.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(192, 132, 252, 0.11) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #f3ecff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 860px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      background: rgba(216, 180, 254, 0.2);
+      color: #e9d5ff;
+      border: 1px solid #d8b4fe;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(192, 132, 252, 0.14);
+    }
+
+    .btn:hover {
+      background: #d8b4fe;
+      color: #181224;
+    }
+
+    .tilt-stage {
+      perspective: 1100px;
+      touch-action: none;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      background: linear-gradient(160deg, #211a30 0%, #1a1526 100%);
+      border: 2px solid #d8b4fe;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow:
+        0 24px 60px rgba(12, 8, 22, 0.72),
+        0 0 0 1px rgba(233, 213, 255, 0.14) inset;
+      transform-style: preserve-3d;
+      transform: rotateX(0deg) rotateY(0deg);
+      transition: transform 0.08s ease-out;
+      will-change: transform;
+      --gx: 50%;
+      --gy: 50%;
+      --glare: 0;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at var(--gx) var(--gy),
+        rgba(243, 232, 255, calc(0.28 * var(--glare))),
+        rgba(192, 132, 252, calc(0.14 * var(--glare))) 36%,
+        transparent 68%
+      );
+      transition: opacity 0.15s ease;
+      z-index: 2;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .side {
+      flex: 0 0 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      padding-right: 20px;
+      border-right: 1px solid #3c2f57;
+      transform: translateZ(18px);
+    }
+
+    .avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid #e9d5ff;
+      overflow: hidden;
+      background: #14101e;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(192, 132, 252, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .avatar img.is-hidden { display: none; }
+
+    .avatar-fallback {
+      display: none;
+      font-size: 38px;
+      font-weight: 700;
+      color: #e9d5ff;
+      letter-spacing: 0.04em;
+    }
+
+    .avatar.is-fallback .avatar-fallback { display: flex; }
+
+    .name { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .handle { color: #d8b4fe; font-size: 14px; margin-bottom: 10px; cursor: pointer; }
+    .role { color: #b7a8d4; font-size: 13px; line-height: 1.4; margin-bottom: 14px; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #151020;
+      border: 1px solid #483868;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e9d5ff;
+      box-shadow: 0 0 10px rgba(233, 213, 255, 0.7);
+    }
+
+    .main {
+      flex: 1 1 360px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: translateZ(12px);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid #3c2f57;
+      padding-bottom: 12px;
+    }
+
+    .tab {
+      background: #151020;
+      color: #b7a8d4;
+      border: 1px solid #3c2f57;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab.is-active {
+      color: #f3e8ff;
+      background: rgba(192, 132, 252, 0.24);
+      border-color: #d8b4fe;
+    }
+
+    .panel-group { display: none; }
+    .panel-group.is-active { display: block; }
+
+    .box {
+      background: #14101e;
+      border: 1px solid #382b52;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .box:last-child { margin-bottom: 0; }
+
+    .box h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #d8b4fe;
+      margin-bottom: 10px;
+    }
+
+    .box p { font-size: 14px; line-height: 1.55; }
+
+    .cols {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .cols .box {
+      flex: 1 1 220px;
+      margin-bottom: 0;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #231b33;
+      border: 1px solid #483868;
+      color: #efe6ff;
+    }
+
+    .links { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+    .links li { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .links a { color: #f3ecff; text-decoration: none; word-break: break-all; }
+    .links a:hover { color: #d8b4fe; }
+
+    .copy {
+      background: #231b33;
+      color: #d8b4fe;
+      border: 1px solid #483868;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy:hover {
+      background: #d8b4fe;
+      color: #181224;
+    }
+
+    .wf {
+      background: #211a30;
+      border: 1px solid #3c2f57;
+      border-left: 3px solid #d8b4fe;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .wf:last-child { margin-bottom: 0; }
+    .wf strong { display: block; font-size: 13px; margin-bottom: 4px; }
+    .wf span { font-size: 12px; color: #b7a8d4; line-height: 1.45; display: block; }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: #b7a8d4;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #211a30;
+      color: #f3ecff;
+      border: 1px solid #d8b4fe;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      display: none;
+      z-index: 999;
+    }
+
+    @media (max-width: 720px) {
+      .side {
+        flex: 1 1 100%;
+        border-right: none;
+        border-bottom: 1px solid #3c2f57;
+        padding-right: 0;
+        padding-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="toolbar">
+      <button class="btn" type="button" id="resetTiltBtn">Reset Tilt</button>
+      <button class="btn" type="button" onclick="saveVcf()">Save Contact (.vcf)</button>
+    </div>
+
+    <div class="tilt-stage" id="tiltStage">
+      <main class="card" id="card">
+        <section class="side">
+          <div class="avatar" id="avatarWrap">
+            <img id="avatarImg" src="kath.png" alt="Kathleen Therese Pangan" />
+            <span class="avatar-fallback" aria-hidden="true">KP</span>
+          </div>
+          <h1 class="name" id="pName">Kathleen Therese Pangan</h1>
+          <div class="handle" id="pHandle" onclick="copyEl('pHandle', 'Handle copied')">@kathleen.pangan</div>
+          <div class="role" id="pRole">E-Commerce Warehouse Admin Staff</div>
+          <div class="status"><span class="dot"></span><span>Open For Inquiries</span></div>
+        </section>
+
+        <section class="main">
+          <div class="tabs">
+            <button class="tab is-active" id="tabBtn-overview" type="button" onclick="openTab('overview')">Overview</button>
+            <button class="tab" id="tabBtn-workflows" type="button" onclick="openTab('workflows')">Workflows</button>
+          </div>
+
+          <div class="panel-group is-active" id="panel-overview">
+            <div class="box">
+              <h3>About Me</h3>
+              <p id="pAbout">Handling seller logistics claims limited to damage, swap, and lost items, alongside admin monitoring and marketplace platform monitoring. Based in the Philippines | Cloud Ecommerce Operations.</p>
+            </div>
+
+            <div class="cols">
+              <div class="box">
+                <h3>Tools &amp; Skills</h3>
+                <div class="tags">
+                  <span class="tag">Seller Logistics Claims</span>
+                  <span class="tag">Damage / Swap / Lost</span>
+                  <span class="tag">Admin Monitoring</span>
+                  <span class="tag">Platform Monitoring</span>
+                  <span class="tag">Google Sheets</span>
+                  <span class="tag">Shopee</span>
+                  <span class="tag">Lazada</span>
+                  <span class="tag">TikTok Shop</span>
+                </div>
+              </div>
+
+              <div class="box">
+                <h3>Contact &amp; Links</h3>
+                <ul class="links">
+                  <li>
+                    <a id="pMail" href="https://mail.google.com/mail/?view=cm&fs=1&to=kathleentheresepangan%40gmail.com&su=Hello%20Kathleen" target="_blank" rel="noopener noreferrer">kathleentheresepangan@gmail.com</a>
+                    <button class="copy" type="button" onclick="copyEl('pMail', 'Email copied')">Copy</button>
+                  </li>
+                  <li>
+                    <a id="pSms" href="sms:+639950251136?body=Hi%20Kathleen">+63 995 025 1136</a>
+                    <button class="copy" type="button" onclick="copyEl('pSms', 'Number copied')">Copy</button>
+                  </li>
+                  <li><span id="pLoc">Calamba City, Laguna, Philippines</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-group" id="panel-workflows">
+            <div class="box">
+              <h3>Key Operations &amp; Responsibilities</h3>
+              <div class="wf">
+                <strong>Seller Logistics Claims (Damage, Swap &amp; Lost Only)</strong>
+                <span>Prepare, submit, and follow up seller logistics claims strictly scoped to damaged, swapped, and lost parcels, verifying supporting evidence and tracking claim resolutions.</span>
+              </div>
+              <div class="wf">
+                <strong>Admin Monitoring</strong>
+                <span>Maintain and reconcile shared administrative monitoring sheets, logging claim statuses, discrepancies, and pending follow-ups for accurate warehouse reporting.</span>
+              </div>
+              <div class="wf">
+                <strong>Platform Monitoring</strong>
+                <span>Monitor seller portals and logistics queues across marketplaces for status updates, exceptions, and SLA deadlines requiring escalation or documentation.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="foot">
+            <span>Cloud Logic Limited</span>
+            <span id="motionReadout">Tilt: Pointer / Drag</span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    function openTab(name) {
+      var names = ["overview", "workflows"];
+      for (var i = 0; i < names.length; i++) {
+        var n = names[i];
+        var panel = document.getElementById("panel-" + n);
+        var btn = document.getElementById("tabBtn-" + n);
+        if (panel) panel.className = (n === name) ? "panel-group is-active" : "panel-group";
+        if (btn) btn.className = (n === name) ? "tab is-active" : "tab";
+      }
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(function () { t.style.display = "none"; }, 1800);
+    }
+
+    function copyEl(id, msg) {
+      var el = document.getElementById(id);
+      if (!el) return;
+
+      var text = el.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(function () { showToast(msg); })
+          .catch(function () { fallbackCopy(text, msg); });
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      var field = document.createElement("textarea");
+      field.value = text;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg);
+      } catch (error) {
+        showToast("Copy not supported by this browser");
+      }
+      document.body.removeChild(field);
+    }
+
+    function escapeVCard(value) {
+      return String(value || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/\n/g, "\\n")
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
+    }
+
+    function saveVcf() {
+      var name = document.getElementById("pName").textContent.trim();
+      var role = document.getElementById("pRole").textContent.trim();
+      var email = document.getElementById("pMail").textContent.trim();
+      var phoneLink = document.getElementById("pSms");
+      var phone = phoneLink ? phoneLink.textContent.trim() : "";
+      var location = document.getElementById("pLoc").textContent.trim();
+      var about = document.getElementById("pAbout").textContent.trim();
+
+      var vcf = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "FN:" + escapeVCard(name),
+        "TITLE:" + escapeVCard(role),
+        phone ? "TEL;TYPE=CELL:" + escapeVCard(phone) : "",
+        email ? "EMAIL;TYPE=INTERNET:" + escapeVCard(email) : "",
+        location ? "ADR;TYPE=WORK:;;" + escapeVCard(location) + ";;;;" : "",
+        about ? "NOTE:" + escapeVCard(about) : "",
+        "END:VCARD"
+      ].filter(Boolean).join("\r\n") + "\r\n";
+
+      var blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
