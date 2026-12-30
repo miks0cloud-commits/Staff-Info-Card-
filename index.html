@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kathleen Therese Pangan — Virtual Calling Card</title>
+  <title>Angela Hernando — Virtual Calling Card</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100%;
-      background-color: #110f18;
+      background-color: #140b0e;
       background-image:
-        linear-gradient(rgba(192, 132, 252, 0.11) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(192, 132, 252, 0.11) 1px, transparent 1px);
+        linear-gradient(rgba(184, 86, 112, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217, 165, 148, 0.12) 1px, transparent 1px);
       background-size: 32px 32px;
-      color: #f3ecff;
+      color: #fcf2f4;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
@@ -40,20 +40,20 @@
     }
 
     .btn {
-      background: rgba(216, 180, 254, 0.2);
-      color: #e9d5ff;
-      border: 1px solid #d8b4fe;
+      background: rgba(158, 62, 88, 0.24);
+      color: #f7d6df;
+      border: 1px solid #b85670;
       border-radius: 10px;
       padding: 8px 16px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(192, 132, 252, 0.14);
     }
 
     .btn:hover {
-      background: #d8b4fe;
-      color: #181224;
+      background: linear-gradient(135deg, #8f3b52 0%, #c46a82 100%);
+      color: #ffffff;
+      border-color: #e39bae;
     }
 
     .tilt-stage {
@@ -66,13 +66,11 @@
       display: flex;
       flex-wrap: wrap;
       gap: 24px;
-      background: linear-gradient(160deg, #211a30 0%, #1a1526 100%);
-      border: 2px solid #d8b4fe;
+      background: linear-gradient(160deg, #2d151d 0%, #1d0e13 100%);
+      border: 2px solid #a84d66;
       border-radius: 20px;
       padding: 28px;
-      box-shadow:
-        0 24px 60px rgba(12, 8, 22, 0.72),
-        0 0 0 1px rgba(233, 213, 255, 0.14) inset;
+      box-shadow: 0 24px 60px rgba(8, 3, 5, 0.78);
       transform-style: preserve-3d;
       transform: perspective(1100px) rotateX(0deg) rotateY(0deg);
       will-change: transform;
@@ -88,8 +86,8 @@
       pointer-events: none;
       background: radial-gradient(
         circle at var(--gx) var(--gy),
-        rgba(243, 232, 255, calc(0.28 * var(--glare))),
-        rgba(192, 132, 252, calc(0.14 * var(--glare))) 36%,
+        rgba(245, 200, 210, calc(0.24 * var(--glare))),
+        rgba(168, 77, 102, calc(0.14 * var(--glare))) 36%,
         transparent 68%
       );
       transition: opacity 0.15s ease;
@@ -109,7 +107,7 @@
       text-align: center;
       justify-content: center;
       padding-right: 20px;
-      border-right: 1px solid #3c2f57;
+      border-right: 1px solid #4f2633;
       transform: translateZ(18px);
     }
 
@@ -117,11 +115,11 @@
       width: 150px;
       height: 150px;
       border-radius: 50%;
-      border: 3px solid #e9d5ff;
+      border: 3px solid #d47b92;
       overflow: hidden;
-      background: #14101e;
+      background: #211016;
       margin-bottom: 14px;
-      box-shadow: 0 12px 30px rgba(192, 132, 252, 0.34);
+      box-shadow: 0 10px 28px rgba(168, 77, 102, 0.36);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -141,15 +139,15 @@
       display: none;
       font-size: 38px;
       font-weight: 700;
-      color: #e9d5ff;
+      color: #f2c6d2;
       letter-spacing: 0.04em;
     }
 
     .avatar.is-fallback .avatar-fallback { display: flex; }
 
-    .name { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
-    .handle { color: #d8b4fe; font-size: 14px; margin-bottom: 10px; cursor: pointer; }
-    .role { color: #b7a8d4; font-size: 13px; line-height: 1.4; margin-bottom: 14px; }
+    .name { font-size: 22px; font-weight: 700; margin-bottom: 4px; color: #fcf2f4; }
+    .handle { color: #e69eb0; font-size: 14px; margin-bottom: 10px; cursor: pointer; }
+    .role { color: #d9b8c0; font-size: 13px; line-height: 1.4; margin-bottom: 14px; }
 
     .status {
       display: inline-flex;
@@ -158,16 +156,16 @@
       font-size: 12px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: #151020;
-      border: 1px solid #483868;
+      background: #1d0e13;
+      border: 1px solid #6b3545;
+      color: #f5d5dc;
     }
 
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #e9d5ff;
-      box-shadow: 0 0 10px rgba(233, 213, 255, 0.7);
+      background: #e0829a;
     }
 
     .main {
@@ -182,14 +180,14 @@
     .tabs {
       display: flex;
       gap: 8px;
-      border-bottom: 1px solid #3c2f57;
+      border-bottom: 1px solid #4f2633;
       padding-bottom: 12px;
     }
 
     .tab {
-      background: #151020;
-      color: #b7a8d4;
-      border: 1px solid #3c2f57;
+      background: #1d0e13;
+      color: #d4b0b9;
+      border: 1px solid #4f2633;
       border-radius: 10px;
       padding: 7px 14px;
       font-size: 13px;
@@ -198,17 +196,17 @@
     }
 
     .tab.is-active {
-      color: #f3e8ff;
-      background: rgba(192, 132, 252, 0.24);
-      border-color: #d8b4fe;
+      color: #ffffff;
+      background: rgba(184, 86, 112, 0.28);
+      border-color: #d47b92;
     }
 
     .panel-group { display: none; }
     .panel-group.is-active { display: block; }
 
     .box {
-      background: #14101e;
-      border: 1px solid #382b52;
+      background: #1a0c11;
+      border: 1px solid #4a2330;
       border-radius: 14px;
       padding: 16px;
       margin-bottom: 14px;
@@ -220,11 +218,11 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #d8b4fe;
+      color: #e69eb0;
       margin-bottom: 10px;
     }
 
-    .box p { font-size: 14px; line-height: 1.55; }
+    .box p { font-size: 14px; line-height: 1.55; color: #f5e6ea; }
 
     .cols {
       display: flex;
@@ -242,20 +240,20 @@
       font-size: 12px;
       padding: 5px 10px;
       border-radius: 8px;
-      background: #231b33;
-      border: 1px solid #483868;
-      color: #efe6ff;
+      background: #2c161e;
+      border: 1px solid #6b3545;
+      color: #fcf2f4;
     }
 
     .links { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
     .links li { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .links a { color: #f3ecff; text-decoration: none; word-break: break-all; }
-    .links a:hover { color: #d8b4fe; }
+    .links a { color: #fcf2f4; text-decoration: none; word-break: break-all; }
+    .links a:hover { color: #e69eb0; }
 
     .copy {
-      background: #231b33;
-      color: #d8b4fe;
-      border: 1px solid #483868;
+      background: #2c161e;
+      color: #f5d5dc;
+      border: 1px solid #6b3545;
       border-radius: 6px;
       padding: 3px 8px;
       font-size: 11px;
@@ -264,21 +262,22 @@
     }
 
     .copy:hover {
-      background: #d8b4fe;
-      color: #181224;
+      background: #b85670;
+      color: #ffffff;
+      border-color: #e69eb0;
     }
 
     .wf {
-      background: #211a30;
-      border: 1px solid #3c2f57;
-      border-left: 3px solid #d8b4fe;
+      background: #29141b;
+      border: 1px solid #4f2633;
+      border-left: 3px solid #d47b92;
       border-radius: 10px;
       padding: 12px 14px;
       margin-bottom: 10px;
     }
     .wf:last-child { margin-bottom: 0; }
-    .wf strong { display: block; font-size: 13px; margin-bottom: 4px; }
-    .wf span { font-size: 12px; color: #b7a8d4; line-height: 1.45; display: block; }
+    .wf strong { display: block; font-size: 13px; margin-bottom: 4px; color: #fcf2f4; }
+    .wf span { font-size: 12px; color: #d9b8c0; line-height: 1.45; display: block; }
 
     .foot {
       display: flex;
@@ -286,7 +285,7 @@
       justify-content: space-between;
       gap: 12px;
       font-size: 12px;
-      color: #b7a8d4;
+      color: #d4b0b9;
     }
 
     .toast {
@@ -294,9 +293,9 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #211a30;
-      color: #f3ecff;
-      border: 1px solid #d8b4fe;
+      background: #2d151d;
+      color: #fcf2f4;
+      border: 1px solid #d47b92;
       border-radius: 999px;
       padding: 8px 16px;
       font-size: 13px;
@@ -308,7 +307,7 @@
       .side {
         flex: 1 1 100%;
         border-right: none;
-        border-bottom: 1px solid #3c2f57;
+        border-bottom: 1px solid #4f2633;
         padding-right: 0;
         padding-bottom: 20px;
       }
@@ -326,11 +325,11 @@
       <main class="card" id="card">
         <section class="side">
           <div class="avatar" id="avatarWrap">
-            <img id="avatarImg" src="Kath.png" alt="Kathleen Therese Pangan" />
-            <span class="avatar-fallback" aria-hidden="true">KP</span>
+            <img id="avatarImg" src="Kath.jpg" alt="Angela Hernando" />
+            <span class="avatar-fallback" aria-hidden="true">AH</span>
           </div>
-          <h1 class="name" id="pName">Kathleen Therese Pangan</h1>
-          <div class="handle" id="pHandle" onclick="copyEl('pHandle', 'Handle copied')">@kathleen.pangan</div>
+          <h1 class="name" id="pName">Angela Hernando</h1>
+          <div class="handle" id="pHandle" onclick="copyEl('pHandle', 'Handle copied')">@angela.hernando</div>
           <div class="role" id="pRole">E-Commerce Warehouse Admin Staff</div>
           <div class="status"><span class="dot"></span><span>Open For Inquiries</span></div>
         </section>
@@ -344,19 +343,19 @@
           <div class="panel-group is-active" id="panel-overview">
             <div class="box">
               <h3>About Me</h3>
-              <p id="pAbout">Handling seller logistics claims for damage, swap, and lost items, alongside admin monitoring and marketplace platform monitoring. Based in the Philippines | Cloud Ecommerce Operations.</p>
+              <p id="pAbout">Handling GChat concerns with Team CS, ATD monitoring, and incident reports (IR) for warehouse operations. Based in the Philippines | Cloud Ecommerce Operations.</p>
             </div>
 
             <div class="cols">
               <div class="box">
                 <h3>Tools &amp; Skills</h3>
                 <div class="tags">
-                  <span class="tag">Seller Logistics Claims</span>
-                  <span class="tag">Admin Monitoring</span>
+                  <span class="tag">GChat Concerns</span>                  
+                  <span class="tag">ATD Monitoring</span>
+                  <span class="tag">Incident Reports (IR)</span>
                   <span class="tag">Google Sheets</span>
-                  <span class="tag">Shopee</span>
-                  <span class="tag">Lazada</span>
-                  <span class="tag">TikTok Shop</span>
+                  <span class="tag">Issue Escalation</span>
+                  <span class="tag">Documentation</span>
                 </div>
               </div>
 
@@ -364,11 +363,11 @@
                 <h3>Contact &amp; Links</h3>
                 <ul class="links">
                   <li>
-                    <a id="pMail" href="https://mail.google.com/mail/?view=cm&fs=1&to=kathleentheresepangan%40gmail.com&su=Hello%20Kathleen" target="_blank" rel="noopener noreferrer">kathleentheresepangan@gmail.com</a>
+                    <a id="pMail" href="https://mail.google.com/mail/?view=cm&fs=1&to=hernandogayleee%40gmail.com&su=Hello%20Angela" target="_blank" rel="noopener noreferrer">hernandogayleee@gmail.com</a>
                     <button class="copy" type="button" onclick="copyEl('pMail', 'Email copied')">Copy</button>
                   </li>
                   <li>
-                    <a id="pSms" href="sms:+639950251136?body=Hi%20Kathleen">+63 995 025 1136</a>
+                    <a id="pSms" href="sms:+639159569458?body=Hi%20Angela">+63 915 956 9458</a>
                     <button class="copy" type="button" onclick="copyEl('pSms', 'Number copied')">Copy</button>
                   </li>
                   <li><span id="pLoc">Calamba City, Laguna, Philippines</span></li>
@@ -381,16 +380,16 @@
             <div class="box">
               <h3>Key Operations &amp; Responsibilities</h3>
               <div class="wf">
-                <strong>Seller Logistics Claims (Damage, Swap &amp; Lost)</strong>
-                <span>Prepare, submit, and follow up seller logistics claims strictly scoped to damaged, swapped, and lost parcels, verifying supporting evidence and tracking claim resolutions.</span>
+                <strong>GChat Concerns (w/ Team CS)</strong>
+                <span>Coordinate with Team CS via Google Chat to triage, clarify, and resolve order, return, and fulfillment concerns with timely updates and handoffs.</span>
               </div>
               <div class="wf">
-                <strong>Admin Monitoring</strong>
-                <span>Maintain and reconcile shared administrative monitoring sheets, logging claim statuses, discrepancies, and pending follow-ups for accurate warehouse reporting.</span>
+                <strong>ATD Monitoring</strong>
+                <span>Track and monitor ATD statuses continuously, flagging delays, exceptions, or discrepancies so warehouse and CS teams can act before cut-offs.</span>
               </div>
               <div class="wf">
-                <strong>Platform Monitoring</strong>
-                <span>Monitor seller portals and logistics queues across marketplaces for status updates, exceptions, and SLA deadlines requiring escalation or documentation.</span>
+                <strong>Incident Reports (IR)</strong>
+                <span>Draft, compile, and log Incident Reports documenting root causes, affected orders, timelines, and corrective actions for audit and escalation records.</span>
               </div>
             </div>
           </div>
@@ -560,11 +559,9 @@
       }
       requestAnimationFrame(animate);
 
-      // Desktop mouse
       stage.addEventListener("mousemove", function (e) { setTarget(e.clientX, e.clientY); });
       stage.addEventListener("mouseleave", resetTarget);
 
-      // Mobile touch
       stage.addEventListener("touchstart", function (e) {
         active = true;
         if (e.touches[0]) setTarget(e.touches[0].clientX, e.touches[0].clientY);
