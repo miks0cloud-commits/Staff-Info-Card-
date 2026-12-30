@@ -58,7 +58,6 @@
 
     .tilt-stage {
       perspective: 1100px;
-      touch-action: none;
     }
 
     .card {
@@ -75,8 +74,7 @@
         0 24px 60px rgba(12, 8, 22, 0.72),
         0 0 0 1px rgba(233, 213, 255, 0.14) inset;
       transform-style: preserve-3d;
-      transform: rotateX(0deg) rotateY(0deg);
-      transition: transform 0.08s ease-out;
+      transform: perspective(1100px) rotateX(0deg) rotateY(0deg);
       will-change: transform;
       --gx: 50%;
       --gy: 50%;
@@ -328,7 +326,7 @@
       <main class="card" id="card">
         <section class="side">
           <div class="avatar" id="avatarWrap">
-            <img id="avatarImg" src="kath.png" alt="Kathleen Therese Pangan" />
+            <img id="avatarImg" src="port.png" alt="Kathleen Therese Pangan" />
             <span class="avatar-fallback" aria-hidden="true">KP</span>
           </div>
           <h1 class="name" id="pName">Kathleen Therese Pangan</h1>
@@ -401,7 +399,7 @@
 
           <div class="foot">
             <span>Cloud Logic Limited</span>
-            <span id="motionReadout">Tilt: Pointer / Drag</span>
+            <span id="motionReadout">Tilt: Hover / Drag</span>
           </div>
         </section>
       </main>
@@ -494,3 +492,104 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
+      a.download = (name || "contact").replace(/[\\/:*?"<>|]/g, "_") + ".vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      showToast("Contact file ready to save");
+    }
+
+    (function () {
+      var avatarImg = document.getElementById("avatarImg");
+      var avatarWrap = document.getElementById("avatarWrap");
+      if (avatarImg && avatarWrap) {
+        avatarImg.addEventListener("error", function () {
+          avatarImg.classList.add("is-hidden");
+          avatarWrap.classList.add("is-fallback");
+        });
+      }
+
+      var stage = document.getElementById("tiltStage");
+      var card = document.getElementById("card");
+      var resetBtn = document.getElementById("resetTiltBtn");
+      var readout = document.getElementById("motionReadout");
+
+      if (!stage || !card) return;
+
+      var MAX_TILT = 18;
+      var targetRx = 0, targetRy = 0, targetGx = 50, targetGy = 50, targetGlare = 0;
+      var curRx = 0, curRy = 0, curGx = 50, curGy = 50, curGlare = 0;
+      var active = false;
+
+      function setTarget(clientX, clientY) {
+        var r = card.getBoundingClientRect();
+        var nx = Math.max(-1, Math.min(1, ((clientX - r.left) / r.width - 0.5) * 2));
+        var ny = Math.max(-1, Math.min(1, ((clientY - r.top) / r.height - 0.5) * 2));
+        targetRy = nx * MAX_TILT;
+        targetRx = -ny * MAX_TILT;
+        targetGx = ((nx + 1) * 50).toFixed(1);
+        targetGy = ((ny + 1) * 50).toFixed(1);
+        targetGlare = 1;
+        if (readout) {
+          readout.textContent = "Tilt: " + Math.round(targetRy) + "°, " + Math.round(targetRx) + "°";
+        }
+      }
+
+      function resetTarget() {
+        targetRx = 0;
+        targetRy = 0;
+        targetGx = 50;
+        targetGy = 50;
+        targetGlare = 0;
+        if (readout) readout.textContent = "Tilt: Centered";
+      }
+
+      function animate() {
+        var k = 0.14;
+        curRx += (targetRx - curRx) * k;
+        curRy += (targetRy - curRy) * k;
+        curGx += (Number(targetGx) - curGx) * k;
+        curGy += (Number(targetGy) - curGy) * k;
+        curGlare += (targetGlare - curGlare) * k;
+
+        card.style.transform =
+          "perspective(1100px) rotateX(" + curRx.toFixed(2) + "deg) rotateY(" + curRy.toFixed(2) + "deg)";
+        card.style.setProperty("--gx", curGx.toFixed(1) + "%");
+        card.style.setProperty("--gy", curGy.toFixed(1) + "%");
+        card.style.setProperty("--glare", curGlare.toFixed(2));
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+
+      // Desktop mouse
+      stage.addEventListener("mousemove", function (e) { setTarget(e.clientX, e.clientY); });
+      stage.addEventListener("mouseleave", resetTarget);
+
+      // Mobile touch
+      stage.addEventListener("touchstart", function (e) {
+        active = true;
+        if (e.touches[0]) setTarget(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      stage.addEventListener("touchmove", function (e) {
+        if (!active || !e.touches[0]) return;
+        setTarget(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      stage.addEventListener("touchend", function () {
+        active = false;
+        resetTarget();
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          active = false;
+          resetTarget();
+          showToast("Tilt recentered");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
